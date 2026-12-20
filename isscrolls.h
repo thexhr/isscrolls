@@ -81,7 +81,7 @@ void cmd_show_theme(char *);
 void cmd_show_rank(char *);
 void cmd_show_combat_action(char *);
 void cmd_show_plot_twist(char *);
-void cmd_show_mystic_backshlash(char *);
+void cmd_show_mystic_backlash(char *);
 void cmd_show_region(char *);
 void cmd_show_location_description(char *);
 void cmd_show_location(char *);
@@ -308,7 +308,7 @@ enum oracle_codes {
 	ORACLE_RANKS,
 	ORACLE_COMBAT_ACTIONS,
 	ORACLE_PLOT_TWISTS,
-	ORACLE_MYSTIC_BACKSLASH,
+	ORACLE_MYSTIC_BACKLASH,
 	ORACLE_REGION,
 	ORACLE_LOCATION ,
 	ORACLE_COASTAL,

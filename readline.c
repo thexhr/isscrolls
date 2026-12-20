@@ -122,7 +122,7 @@ static struct command commands[] = {
 	{ "location", cmd_show_location, "Show a random location", 0, 0, 1},
 	{ "locationdescription", cmd_show_location_description, "Show a random location description", 0, 0, 1},
 	{ "moonoracle", cmd_moon_oracle, "Show moon phases from Sundered Isles ", 0, 0, 1},
-	{ "mysticbackslash", cmd_show_mystic_backshlash, "Show a random mystic backlash", 0, 0, 1},
+	{ "mysticbacklash", cmd_show_mystic_backlash, "Show a random mystic backlash", 0, 0, 1},
 	{ "paytheprice", cmd_show_pay_the_price, "Show a random pay the price result", 0, 0, 1},
 	{ "plottwist", cmd_show_plot_twist, "Show a random major plot twist", 0, 0, 1},
 	{ "rank", cmd_show_rank, "Show a random challenge rank", 0, 0, 1},

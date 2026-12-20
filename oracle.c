@@ -66,7 +66,7 @@ read_oracle_from_json(int focus, int generate)
 		case ORACLE_RANKS:
 		case ORACLE_COMBAT_ACTIONS:
 		case ORACLE_PLOT_TWISTS:
-		case ORACLE_MYSTIC_BACKSLASH:
+		case ORACLE_MYSTIC_BACKLASH:
 			action = JSON_TURNING;
 			ret = snprintf(path, sizeof(path), "%s/ironsworn_oracles_turning_point.json", PATH_SHARE_DIR);
 			break;
@@ -177,7 +177,7 @@ again:
 				else if ((strcmp(json_object_get_string(name), "Major Plot Twist") == 0))
 					what = ORACLE_PLOT_TWISTS;
 				else if ((strcmp(json_object_get_string(name), "Mystic Backlash") == 0))
-					what = ORACLE_MYSTIC_BACKSLASH;
+					what = ORACLE_MYSTIC_BACKLASH;
 				else {
 					what = -1;
 					continue;
@@ -334,9 +334,9 @@ cmd_show_plot_twist(__attribute__((unused))char *unused)
 }
 
 void
-cmd_show_mystic_backshlash(__attribute__((unused))char *unused)
+cmd_show_mystic_backlash(__attribute__((unused))char *unused)
 {
-	read_oracle_from_json(ORACLE_MYSTIC_BACKSLASH, 0);
+	read_oracle_from_json(ORACLE_MYSTIC_BACKLASH, 0);
 }
 
 void
