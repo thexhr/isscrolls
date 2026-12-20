@@ -14,7 +14,7 @@
 .\" OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 .\"
 .\"
-.Dd September 27, 2026
+.Dd December 20, 2026
 .Dt ISSCROLLS 1
 .Sh NAME
 .Nm isscrolls
@@ -31,10 +31,10 @@ It supports classic
 .Em Ironsworn , Delve , Starforged ,
 and
 .Em Sundered Isles .
-It is intended for both solo and co-op play and allows tracking your
-character's progress including vows, roll on adventure and exploration moves,
-tracks progress for fights, journeys, and expeditions and provides results
-from the static oracle tables from the official rulebook.
+In solo or co-op play, you can track your character's progress on vows,
+fights, journeys, and expeditions.
+You can also roll for adventure and exploration moves and look up results
+in the static oracle tables from the official rulebook.
 The options are as follows:
 .Bl -tag -width Ds
 .It Fl b
@@ -46,9 +46,9 @@ Recommended if you don't use a screen reader or a braille terminal.
 Roll a
 .Dq cursed die
 alongside the other dice.
-This is a speciality of the
+This is a feature of the
 .Em Sundered Isles
-expansion, however, it can be used for the other games as well.
+expansion, but it can be used for the other games as well.
 .El
 .Sh HOW TO USE
 .Nm
@@ -56,7 +56,8 @@ basically works like a
 .Ux
 shell.
 Commands can be entered and will show their output.
-Certain commands need an argument in order to run properly, other commands
+Certain commands need an argument in order to run properly.
+Other commands
 might support optional arguments.
 Once a character is loaded, the prompt will change and display the
 character's name.
@@ -65,41 +66,39 @@ The
 command will show an overview of all available commands.
 .Pp
 .Nm
-is linked against the
-.Xr readline 3
-library, thus any shortcut or character combination that work with a common
+is linked against
+.Xr readline 3 ,
+thus any shortcut or character combination that work with a common
 .Ux
 shell also work for the built-in shell.
-.Ss Information for general Gameplay
+.Ss General Gameplay Information
 .Nm
 supports all games of the
 .Em Ironsworn
 family and allows players to freely
 use moves or actions from all of them.
-Therefore, depending on the game you own you might see statistics or
-information that belong to another game, e.g., characters get experience
-points in classic
+You may see stats or other information from a different game.
+For example, characters in classic
 .Em Ironsworn
-for fulfilling vows while in
-.Em Starforged
-they
-get experience via the so called
+earn experience points by fulfilling vows.
+In
+.Em Starforged ,
+they earn experience through the
 .Em legacy track .
-Both ways are supported by
 .Nm
-so choose the one that fits your game the most.
+supports both methods, so choose the one that best fits your game.
 .Pp
 Sometimes
 .Nm
-cannot take a decision for you and refers you to the official rulebook.
-In these cases choose the outcome most suitable for your character and
+cannot make a decision for you and refers you to the official rulebook.
+In these cases, choose the outcome most suitable for your character and
 manipulate the stats with the
 .Ic increase ,
-.Ic decrease ,
+.Ic decrease
 or
 .Ic toggle
 commands.
-See the section below for more information how the commands work.
+See the section below for more information about how the commands work.
 .Ss Character Display
 .Nm
 is best used if you generate a character with the
@@ -107,8 +106,7 @@ is best used if you generate a character with the
 command and load it afterward with the
 .Ic cd
 command.
-Once you load a character, their current stats will be printed which looks
-similar to the following:
+When you load a character, their current stats appear as shown below.
 .Bd -literal -offset indent
 Name: Erin Kalina (Exp: 7/30) Exp spent: 4
 
@@ -122,10 +120,10 @@ Corrupted:      0 Tormented:    0 Cursed:       0 Maimed:       1
 Bonds: 0.00 (L: 0) Quests: 0.00 (L: 0) Discoveries: 0.00 (L: 0)
 .Ed
 .Pp
-The first line shows the character's name, their experience points, the
-amount of experience points spent to acquire new resources or improve
-existing ones and their failure track in ticks in case the character has rolled
-more than one miss.
+The first line shows the character's name, experience points, and the
+number of points spent to acquire new resources or improve existing ones.
+If the character has rolled more than one miss, this line also shows
+the number of ticks on the failure track.
 .Pp
 The second line shows the character's stats and the third one the current
 values.
@@ -133,23 +131,21 @@ The number in the square brackets after
 .Em Momentum
 is the reset momentum.
 .Pp
-Debilities are shown in the next two lines, a 0 means that the character
-does not suffer from this particular debility while a 1 means that they
-suffer from it.
+The next two lines show debilities.
+A 0 means the character does not have the debility, and a 1 means they do.
 .Pp
-The last line shows the character's progress for bonds, quests and,
-discoveries including the progress on the legacy tracks.
+The last line shows progress on bonds, quests, and discoveries,
+including progress on the legacy tracks.
 .Ss Vows, Expeditions, Journeys, Fights and Delve
 As soon as a character starts one of them, the prompt changes and
 displays the current undertaking and the current progress.
 .Pp
 Progress will be tracked automatically according to the rank.
-For lower ranks (Troublesome - Formidable),
-progress will be shown as absolute numbers, e.g. a 2 represents
-two boxes.
-For higher ranks (Extreme and Epic), progress will be shown as decimal
-numbers and 0.25 represents one tick,
-e.g. 0.75 means that the character already made 3 ticks progress.
+For lower ranks (Troublesome through Formidable), progress is shown in
+whole boxes.
+For example, 2 represents two boxes.
+For higher ranks (Extreme and Epic), each tick adds 0.25 to the displayed
+progress, so 0.75 represents three ticks.
 Since
 .Em Ironsworn's
 progress bar is always 10 boxes, only the current progress is shown.
@@ -160,19 +156,17 @@ to manually mark progress with the
 command.
 In case you have an active vow, its title and description will be shown.
 .Ss Notes and Journaling
-It is possible to create notes for future reference.
+You can create notes for future reference and write entries to a journal file.
 .Pp
-It is also able to write entries to a journal file.
-.Pp
-.Em Autojournalling
+.Em Autojournaling
 can be turned on to automatically journal some commands and their results,
 such as the results of random actions.
 .Sh AVAILABLE COMMANDS
-The following sections shows all commands that can be entered on
+The following sections list all commands you can enter at the
 .Nm
 command prompt.
 .Ss General Commands
-This subsection shows general commands that are not dice rolls and game moves.
+This subsection shows general commands that are not dice rolls or game moves.
 .Bl -tag
 .It Ic cd Op name
 Load the character
@@ -186,20 +180,20 @@ Show an overview of all available commands.
 .It Ic ls
 List all available characters.
 .It Ic quit
-Quits
+Quit
 .Nm
-and saves all characters, journeys, fights, delves, vows  and the command line
+and save all characters, journeys, fights, delves, vows, and the command line
 history.
 .It Ic save
-Saves the current character including an active vow, journey, fight, or delve.
+Save the current character including an active vow, journey, fight, or delve.
 .It Ic startautojournal
-Starts autojournalling.
-When autojournalling is on,
+Start autojournaling.
+When autojournaling is on,
 some commands and their results will be written to the journal file.
 .It Ic stopautojournal
-Stops autojournalling.
+Stop autojournaling.
 .It Ic journal Cm text
-Writes
+Write
 .Cm text
 as an entry to a journal file.
 This command can be abbreviated to 'j'.
@@ -237,7 +231,7 @@ Mark a bond.
 Usually, this is done automatically if you have a strong hit on the
 .Ic forgeabond
 move.
-On a weak hit, consult the Rulebook first and then use this command.
+On a weak hit, consult the rulebook first and then use this command.
 .It Ic markprogress
 Mark progress according to the rank.
 .Nm
@@ -255,7 +249,7 @@ Roll two
 .Em challenge dice
 to get an answer to a yes/no question from the oracle.
 .Cm odds
-has to be a number (1-5) of the following list:
+must be a number from 1 to 5 from the following list:
 .Bl -enum -compact
 .It
 Almost certain
@@ -274,7 +268,7 @@ Burn your character's momentum and set it to the reset momentum.
 .Ss Character Commands
 The following commands can be used to modify your character.
 .Nm
-supports multiple characters, however, only one can be loaded at a time.
+supports multiple characters, but only one can be loaded at a time.
 Most commands do nothing or present a warning if no character is loaded.
 .Bl -tag
 .It Ic create Op name
@@ -282,17 +276,16 @@ Create a new character.
 If the optional argument
 .Op name
 is provided, it will be used as the character's name.
-Otherwise, the name will be asked interactively.
+Otherwise, you will be prompted for a name.
 .It Ic decrease Cm stat
-Decrease the character's value
+Decrease the value of the character's
 .Cm stat .
-You can also decrease the progress of a fight or a journey.
-Hereby, the progress is automatically decreased according to the rank.
-You can also decrease the progress of or the quest,
-discovery and failure track.
+You can also reduce progress on a fight or journey by an amount
+determined by its rank.
+You can reduce progress on the quests, discoveries, and failure tracks.
 .Pp
-To give the player a bit more flexibility, this allows to decrease values even
-if this is forbidden by the official rulebooks.
+For flexibility, this command lets you decrease values even when the
+official rules forbid it.
 .Pp
 The following values can be decreased:
 .Bl -bullet -compact
@@ -320,7 +313,7 @@ Exp
 Expspent (the experience you spent to acquire new resources or improve
 existing ones).
 .It
-Weapon (hereby
+Weapon (where
 .Em 1
 means a simple weapon doing 1 harm and
 .Em 2
@@ -368,8 +361,8 @@ Tormented
 .El
 .Ss Vow Management
 The following commands let you manage vows.
-Additional vow related commands can be seen below in the
-Quest Move section.
+Additional vow-related commands can be seen below in the
+Quest Moves section.
 .Bl -tag
 .It Ic vownew
 Compared to
@@ -377,8 +370,7 @@ Compared to
 this command just saves a new vow and does not roll the die.
 It is meant to be used to save the character's initial vows.
 .Pp
-You will be asked for a title - which is like a short description of the vow -
-and a longer description.
+You will be asked for a short title and a longer description of the vow.
 The prompt changes and shows the title of the active vow and the current
 progress.
 .It Ic vowactivate Cm id
@@ -392,10 +384,10 @@ vowshow command.
 Activating a vow means that the prompt shows the title and certain moves
 will influence it.
 .It Ic vowdeactivate
-Opposite command which deactivates the current vow.
-Certain vow related commands will not work.
+Deactivate the current vow.
+Certain vow-related commands will not work.
 .It Ic vowshow
-Shows the character's vows including the following details:
+Show the character's vows including the following details:
 .Bl -bullet -compact
 .It
 ID that can be used with vowactivate and vowdeactivate
@@ -407,14 +399,14 @@ Current progress
 The rank
 .It
 Fulfillment status.
-0 means unfulfilled, 1 means fulfilled.
+0 means unfulfilled and 1 means fulfilled.
 .El
 .El
 .Ss Notes Management
 The following commands let you manage 'sticky' notes.
 .Bl -tag
 .It Ic notenew
-Creates a 'sticky' note.
+Create a 'sticky' note.
 Every note has a unique number that can be seen with the
 noteshow command.
 Each note must have a title and a description.
@@ -422,7 +414,7 @@ Each note must have a title and a description.
 Edit an existing note.
 Modify the title and description.
 .It Ic noteshow
-Shows the character's notes including the following details:
+Show the character's notes including the following details:
 .Bl -bullet -compact
 .It
 ID that can be used with noteedit and notedelete.
@@ -432,13 +424,12 @@ Title of every note
 Description of every note
 .El
 .It Ic notedelete Cm id
-Deletes an existing note.
+Delete an existing note.
 .El
 .Ss Adventure and Exploration Moves
 Adventure Moves are used as your character travels the Ironlands, investigates
 situations and deals with threats.
-Exploration moves are the same concept, however, the new name was introduced
-with
+Exploration moves serve the same purpose in
 .Em Ironsworn Starforged .
 .Bl -tag
 .It Ic facedanger Cm stat Op bonus
@@ -494,11 +485,11 @@ move.
 .It Ic exploreawaypoint
 Roll an
 .Em Explore a Waypoint
-move
-Note that a strong hit with a match provides you with a different result..
+move.
+Note that a strong hit with a match provides you with a different result.
 .It Ic setacourse Op bonus
-Roll an
-.Em Set a course
+Roll a
+.Em Set a Course
 move.
 Provide an optional
 .Op bonus .
@@ -528,9 +519,9 @@ will ask for a rank and save it for the character.
 Roll a
 .Em Finish an Expedition
 move.
-In case of a
-.Em miss
-, the character can choose to abort the expedition or continue with it.
+On a
+.Em miss ,
+the character can choose to abort the expedition or continue with it.
 An additional
 .Op bonus
 can be provided.
@@ -538,17 +529,16 @@ can be provided.
 Roll a
 .Em Reach Your Destination
 move.
-In case of a
-.Em miss
-, the character can choose to abort the journey or continue with it.
+On a
+.Em miss ,
+the character can choose to abort the journey or continue with it.
 An additional
 .Op bonus
 can be provided.
 .El
 .Ss Relationship Moves
-The following moves are made as the character interacts with others in the wild,
-fight duels, form bonds, supports their allies, and determines the ultimate
-fate.
+Use these moves when your character interacts with others in the wild,
+fights duels, forms bonds, supports allies, or determines their ultimate fate.
 .Bl -tag
 .It Ic compel Cm stat Op bonus
 Roll a
@@ -567,7 +557,7 @@ Provide an optional
 .Op bonus .
 .It Ic drawthecircle Op bonus
 Roll a
-.Em Draw The Circle
+.Em Draw the Circle
 move.
 Provide an optional
 .Op bonus .
@@ -580,8 +570,8 @@ An additional
 can be provided.
 Note that
 .Nm
-does not ask you for a rank and does not track connections, this is up to
-the player.
+does not ask you for a rank and does not track connections.
+You must track them yourself.
 .It Ic forgeabond Op bonus
 Roll a
 .Em Forge a Bond
@@ -605,7 +595,7 @@ An additional
 can be provided.
 .It Ic writeyourepilogue
 Roll a
-.Em Write your epilogue
+.Em Write Your Epilogue
 move.
 .El
 .Ss Combat Moves
@@ -624,16 +614,15 @@ In case this is the first move in a fight,
 .Nm
 will ask for a rank and save it for the fight.
 Progress per harm will be tracked automatically according to the rank.
-For lower ranks (Troublesome - Formidable), progress will be shown as absolute
-numbers, e.g. 2/10.
-For higher ranks (Extreme and Epic) progress will be shown as decimal
-numbers and 0.25 represents one tick,
-e.g. 0.75/10 means that the character already made 3 ticks progress.
+For lower ranks (Troublesome through Formidable), progress is shown in
+whole boxes, such as 2/10.
+For higher ranks (Extreme and Epic), each tick adds 0.25 to the displayed
+progress, so 0.75/10 represents three ticks.
 An additional
 .Op bonus
 can be provided.
 .It Ic gainground Cm stat Op bonus
-Roll an
+Roll a
 .Em Gain Ground
 move using the character's stat named
 .Cm stat .
@@ -642,7 +631,7 @@ An additional
 .Op bonus
 can be provided.
 .It Ic reactunderfire Cm stat Op bonus
-Roll an
+Roll a
 .Em React under Fire
 move using the character's stat named
 .Cm stat .
@@ -664,7 +653,7 @@ Roll a
 .Em Strike
 move using the character's stat named
 .Cm stat .
-This move can be done using the following stats: iron, and edge.
+This move can be done using the following stats: iron and edge.
 An additional
 .Op bonus
 can be provided.
@@ -673,7 +662,7 @@ Roll a
 .Em Clash
 move using the character's stat named
 .Cm stat .
-This move can be done using the following stats: iron, and edge.
+This move can be done using the following stats: iron and edge.
 An additional
 .Op bonus
 can be provided.
@@ -688,7 +677,7 @@ An additional
 .Op bonus
 can be provided.
 .It Ic getinitiative
-Give the character initiative/let them take control.
+Give the character initiative or let them take control.
 This can be useful when a player rolls a weak hit on
 .Em Enter the Fray .
 .El
@@ -697,28 +686,27 @@ The commands represent important moves characters make during their quest.
 .Bl -tag
 .It Ic fulfillyourvow
 Roll a
-.Em Fulfill your Vow
+.Em Fulfill Your Vow
 move.
 The active vow will be set as fulfilled so that the player cannot activate
 it again.
 Your character receives experience points equal to the rank of the vow.
 .It Ic forsakeyourvow
 Roll a
-.Em Forsake your Vow
+.Em Forsake Your Vow
 move.
 The active vow will be forsaken and removed from the list of vows.
 Your character will endure stress equal to the rank of the quest.
 .It Ic reachamilestone
 Roll a
-.Em Reach a Milestone vow
+.Em Reach a Milestone
 move.
-The progress of the active vow is advanced equal to the rank.
+Progress on the active vow advances according to its rank.
 .It Ic swearanironvow Op bonus
 Roll a
 .Em Swear an Iron Vow
 move.
-You will be asked for a title - which is like a short description of the vow -
-and a longer description.
+You will be asked for a short title and a longer description of the vow.
 The prompt changes and shows the title of the active vow and the current
 progress.
 Provide an optional
@@ -727,7 +715,7 @@ Provide an optional
 .Ss Suffer Moves
 These moves are made as a result of a perilous event or bad outcome on other
 moves.
-They represent what happens to the character, and how they hold up against
+They represent what happens to the character and how they hold up against
 the trauma.
 .Bl -tag
 .It Ic endureharm Op value
@@ -747,7 +735,7 @@ the decision is up to the player and not implemented in
 Roll a
 .Em Face Death
 move.
-In case the character dies, it is marked as such and
+If the character dies,
 .Dq Deceased
 is printed in the character's statistics.
 An additional
@@ -767,13 +755,11 @@ move.
 Provide a
 .Cm value
 that will be removed from your spirit.
-Since there are multiple reasons why the character can suffer stress, the
-amount of
-.Em Spirit
-to suffer has to be provided and is not implemented within
-.Nm .
+Because stress can have several causes,
+.Nm
+does not calculate the amount for you.
 .It Ic sacrificeresources Cm value
-Roll an
+Roll a
 .Em Sacrifice Resources
 move.
 Provide a
@@ -788,7 +774,7 @@ They will help you delve into sites and hopefully locate your objective.
 .Bl -tag
 .It Ic learnfromyourfailures
 Roll a
-.Em Learn from your Failures
+.Em Learn from Your Failures
 move.
 This is a progress move where the result is compared against the failure
 track.
@@ -818,18 +804,19 @@ An additional
 can be provided.
 .It Ic checkyourgear Op bonus
 Roll a
-.Em Check your Gear
+.Em Check Your Gear
 move.
 An additional
 .Op bonus
 can be provided.
 .It Ic locateyourobjective
 Roll a
-.Em Locate your Objective
+.Em Locate Your Objective
 move.
-.It Ic escapethedepths Cm stats Op bonus
+.It Ic escapethedepths Cm stat Op bonus
 Roll an
 .Em Escape the Depths
+move.
 This move can be done using edge, heart, iron, shadow, and wits.
 An additional
 .Op bonus
@@ -841,10 +828,10 @@ the
 .Em Ironsworn
 and
 .Em Ironsworn Delve
-Rulebook.
+rulebooks.
 .Bl -tag
 .It Ic generatenpc
-Generate a random NPC with a role, a goal and their disposition.
+Generate a random NPC with a role, a goal, and a disposition.
 .It Ic actionoracle
 Show a random action.
 .It Ic combataction
@@ -864,14 +851,14 @@ Show a random location.
 .It Ic locationdescription
 Show a random description for a location.
 .It Ic moonoracle
-Roll random on the
+Roll randomly for the
 .Em Sundered Isles
 moons, Wraith and Cinder.
 .It Ic mysticbackslash
-Show a random mystic backslash.
+Show a random mystic backlash.
 .It Ic paytheprice
 Show a random
-.Dq Pay the price
+.Dq Pay the Price
 result.
 .It Ic plottwist
 Show a random plot twist.
@@ -880,7 +867,7 @@ Show a random rank.
 .It Ic region
 Show a random Ironlands region.
 .It Ic revealadanger
-Show a random danger region.
+Show a random danger.
 .It Ic settlementtrouble
 Show a random settlement trouble.
 .It Ic theme
@@ -914,7 +901,7 @@ Contains shared files such as the JSON files for the oracle tables.
 .El
 .Sh EXIT STATUS
 .Nm
-exits with status 0 on success or with status 1 if an error occurs.
+exits with status 0 on success or 1 on error.
 .Sh SEE ALSO
 .Xr readline 3
 .Sh STANDARDS
